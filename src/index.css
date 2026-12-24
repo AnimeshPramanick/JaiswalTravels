@@ -1,0 +1,95 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy: #06245B;
+  --color-deep-blue: #031638;
+  --color-royal: #1458B8;
+  --color-brand-red: #E5252A;
+  --color-gold: #FFC928;
+  --color-surface: #F4F6FA;
+
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-padding-top: 84px;
+    background-color: #ffffff;
+    color: #06245b;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+/* Subtle architectural grid texture for deep navy brand surfaces */
+.navy-grid-pattern {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* Clean custom scroll line indicator */
+@keyframes scroll-line {
+  0% {
+    transform: translateY(-100%);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(200%);
+    opacity: 0;
+  }
+}
+
+.animate-scroll-line {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: scroll-line 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  }
+}
+
+/* Match Leaflet map controls to Jaiswal Travels UI */
+.leaflet-container {
+  font-family: var(--font-sans);
+  background-color: #f4f6fa;
+}
+
+.leaflet-control-zoom {
+  border: 1px solid rgba(6, 36, 91, 0.14) !important;
+  border-radius: 14px !important;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(3, 22, 56, 0.14) !important;
+}
+
+.leaflet-control-zoom a {
+  color: #06245b !important;
+  font-weight: 700 !important;
+  width: 38px !important;
+  height: 38px !important;
+  line-height: 38px !important;
+}
+
+.leaflet-control-zoom a:hover {
+  background-color: #f4f6fa !important;
+}
